@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Homemade Healthy Meal Delivery (2–30 Day Plans) — GreenBite</title>
+  <meta name="description" content="Fresh, nutritionist-approved rations delivered. 2–30 day plans, free delivery over 2000 rubles. No cooking—just eat well." />
+  <meta property="og:title" content="Homemade Healthy Meal Delivery (2–30 Day Plans) — GreenBite" />
+  <meta property="og:description" content="Fresh, nutritionist-approved rations delivered. 2–30 day plans, free delivery over 2000 rubles." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1600&q=80" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --green:#2ECC71;
+      --green-600:#1B9C5A;
+      --accent:#FF7A00;
+      --charcoal:#1F2937;
+      --gray-600:#6B7280;
+      --gray-200:#E5E7EB;
+      --gray-100:#F3F4F6;
+      --white:#FFFFFF;
+      --maxw:1200px;
+      --radius:16px;
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--charcoal);
+      background:var(--white);
+      font-family:"Open Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height:1.65;
+      font-size:18px;
+    }
+    h1,h2,h3{font-family:Montserrat, sans-serif; margin:0 0 .5rem}
+    h1{font-size:56px; line-height:1.15}
+    h2{font-size:36px; line-height:1.2}
+    h3{font-size:24px; line-height:1.3}
+    p{margin:.5rem 0 1rem}
+    .container{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+      padding:14px 22px; border-radius:14px; border:0; cursor:pointer; font-weight:700;
+      transition:.2s ease; text-decoration:none
+    }
+    .btn-primary{background:var(--green); color:#fff; box-shadow:0 8px 20px rgba(46,204,113,.35)}
+    .btn-primary:hover{background:var(--green-600); transform:translateY(-1px)}
+    .btn-outline{border:2px solid var(--green); color:var(--green); background:#fff}
+    .btn-outline:hover{background:var(--green); color:#fff}
+    .badge{
+      display:inline-block; background:var(--accent); color:#fff; padding:6px 10px; border-radius:999px; font-size:14px; font-weight:700
+    }
+
+    /* Navbar */
+    .nav{
+      position:fixed; top:0; left:0; right:0; z-index:1000;
+      transition:.25s ease; background:transparent;
+    }
+    .nav.scrolled{background:#fff; box-shadow:0 6px 20px rgba(0,0,0,.08)}
+    .nav .wrap{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:.6rem; font-weight:800; color:var(--charcoal); text-decoration:none}
+    .brand .logo{
+      width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg, var(--green), var(--green-600));
+      box-shadow:0 6px 16px rgba(46,204,113,.35)
+    }
+    .nav-links{display:flex; gap:18px; align-items:center}
+    .nav-links a{
+      color:var(--charcoal); text-decoration:none; font-weight:600; padding:8px 10px; border-radius:10px
+    }
+    .nav-links a.active{background:var(--gray-100)}
+    .nav-cta{display:flex; gap:10px; align-items:center}
+    .hamburger{display:none; background:transparent; border:0; padding:8px; cursor:pointer}
+
+    /* Hero */
+    .hero{
+      padding-top:96px;
+      background:
+        linear-gradient(0deg, rgba(31,41,55,.55), rgba(31,41,55,.55)),
+        url("https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      color:#fff
+    }
+    .hero .inner{display:grid; grid-template-columns:1.25fr .75fr; gap:40px; align-items:center; padding:80px 0}
+    .hero .card{
+      background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.25); padding:20px; border-radius:var(--radius); backdrop-filter:blur(6px)
+    }
+    .trust{display:flex; gap:18px; flex-wrap:wrap; margin-top:14px; font-weight:600}
+    .trust span{display:inline-flex; gap:.5rem; align-items:center; background:rgba(255,255,255,.15); padding:8px 12px; border-radius:12px}
+
+    /* Sections */
+    section{padding:70px 0}
+    section.alt{background:var(--gray-100)}
+    .section-title{margin-bottom:24px; text-align:center}
+    .muted{color:var(--gray-600)}
+
+    /* Benefits */
+    .benefits{display:grid; grid-template-columns:repeat(4,1fr); gap:18px}
+    .benefit{
+      background:#fff; border:1px solid var(--gray-200); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); display:flex; gap:12px
+    }
+    .icon{
+      width:28px; height:28px; flex:0 0 28px; color:var(--green)
+    }
+
+    /* Gallery */
+    .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+    .card{
+      background:#fff; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); border:1px solid var(--gray-200)
+    }
+    .card .img-wrap{position:relative; overflow:hidden}
+    .card img{width:100%; height:220px; object-fit:cover; display:block; transition:transform .25s ease}
+    .card:hover img{transform:scale(1.05)}
+    .card .meta{padding:14px}
+    .kcal{color:var(--gray-600); font-weight:600}
+
+    /* Pricing */
+    .pricing{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .price-card{position:relative; padding:20px}
+    .price-card .head{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px}
+    .price{font-size:28px; font-weight:800}
+    .features{margin:10px 0 16px; color:var(--gray-600)}
+    .best .badge{animation:pulse 1.6s ease 3}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.07)}100%{transform:scale(1)}}
+
+    /* Steps */
+    .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:18px}
+    .step{background:#fff; border:1px solid var(--gray-200); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow)}
+    .step-num{
+      width:38px; height:38px; border-radius:12px; background:var(--green); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-weight:800; margin-bottom:10px
+    }
+
+    /* Testimonials */
+    .slider{position:relative}
+    .slides{display:flex; overflow:hidden; border-radius:var(--radius)}
+    .slide{
+      min-width:100%; display:grid; grid-template-columns:120px 1fr; gap:18px; align-items:center; background:#fff; border:1px solid var(--gray-200); box-shadow:var(--shadow); padding:20px
+    }
+    .avatar{width:100%; height:120px; object-fit:cover; border-radius:12px}
+    .slider-controls{display:flex; gap:10px; justify-content:center; margin-top:12px}
+    .dot{width:10px; height:10px; border-radius:50%; background:var(--gray-200); border:0}
+    .dot.active{background:var(--green)}
+
+    /* FAQ */
+    .faq{max-width:900px; margin:0 auto}
+    .faq-item{background:#fff; border:1px solid var(--gray-200); border-radius:12px; margin-bottom:10px; overflow:hidden}
+    .faq-q{width:100%; text-align:left; background:#fff; padding:16px 18px; border:0; font-weight:700; cursor:pointer; display:flex; justify-content:space-between; align-items:center}
+    .faq-a{padding:0 18px 16px; display:none; color:var(--gray-600)}
+    .faq-item.open .faq-a{display:block}
+
+    /* Contact */
+    .contact-wrap{display:grid; grid-template-columns:1fr .9fr; gap:24px}
+    .form{background:#fff; border:1px solid var(--gray-200); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow)}
+    .field{margin-bottom:12px}
+    .field label{display:block; font-weight:700; margin-bottom:6px}
+    .field input,.field select,.field textarea{
+      width:100%; padding:12px 12px; border:1px solid var(--gray-200); border-radius:12px; font-size:16px
+    }
+    .consent{font-size:14px; color:var(--gray-600)}
+    .success{display:none; padding:12px 14px; background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; border-radius:12px; margin-top:10px}
+
+    /* Footer */
+    footer{background:var(--charcoal); color:#fff; padding:24px 0; margin-top:40px}
+    footer a{color:#cfead9}
+
+    /* Responsive */
+    @media (max-width:1100px){
+      h1{font-size:46px}
+      .hero .inner{grid-template-columns:1fr; padding:60px 0}
+      .benefits{grid-template-columns:repeat(2,1fr)}
+      .grid{grid-template-columns:repeat(3,1fr)}
+      .pricing{grid-template-columns:repeat(3,1fr)}
+      .steps{grid-template-columns:repeat(2,1fr)}
+      .contact-wrap{grid-template-columns:1fr}
+    }
+    @media (max-width:780px){
+      h1{font-size:36px}
+      .nav .wrap{padding:10px 0}
+      .nav-links{display:none; position:absolute; top:64px; left:0; right:0; background:#fff; padding:10px 20px; border-bottom:1px solid var(--gray-200)}
+      .nav-links.open{display:flex; flex-direction:column; gap:6px}
+      .hamburger{display:block}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .pricing{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr}
+      .slide{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"LocalBusiness",
+    "name":"GreenBite",
+    "image":"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1600&q=80",
+    "telephone":"+7 999 123-45-67",
+    "areaServed":"Moscow",
+    "url":"https://example.com",
+    "sameAs":["https://wa.me/79991234567"],
+    "offers":{
+      "@type":"Offer",
+      "priceCurrency":"RUB",
+      "price":"990",
+      "category":"Meal plan"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="container wrap">
+      <a class="brand" href="#hero" aria-label="Home">
+        <span class="logo" aria-hidden="true"></span>
+        <span>GreenBite</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#benefits">Why Us</a>
+        <a href="#menu">Menu</a>
+        <a href="#pricing">Plans</a>
+        <a href="#how">How it works</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="#pricing">Choose Your Plan</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="hero" class="hero">
+    <div class="container">
+      <div class="inner">
+        <div>
+          <h1>Homemade Healthy Meals for 2–30 Days</h1>
+          <p class="muted" style="color:#e5f7ee">Fresh, balanced rations delivered—no cooking, just eating well!</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 6px">
+            <a class="btn btn-primary" href="#pricing">Choose Your Plan</a>
+            <a class="btn btn-outline" href="#menu">See Menu</a>
+            <a class="btn btn-outline" href="https://wa.me/79991234567" target="_blank" rel="noopener">Talk on WhatsApp</a>
+          </div>
+          <div class="trust">
+            <span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Cooked daily
+            </span>
+            <span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Nutritionist-approved
+            </span>
+            <span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Free delivery over 2000₽
+            </span>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=80" alt="Overhead box of fresh healthy meals" style="width:100%; height:360px; object-fit:cover; border-radius:12px" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BENEFITS -->
+  <section id="benefits">
+    <div class="container">
+      <h2 class="section-title">Why Choose Us</h2>
+      <div class="benefits">
+        <div class="benefit">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M8 12l2.5 2.5L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <strong>100% Homemade</strong>
+            <p class="muted">No preservatives, cooked daily.</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M8 12l2.5 2.5L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <strong>Flexible Plans</strong>
+            <p class="muted">Order for 2 days or 30+ days.</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M8 12l2.5 2.5L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <strong>Nutritionist-Approved</strong>
+            <p class="muted">Balanced macros in every meal.</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M8 12l2.5 2.5L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <strong>Free Delivery</strong>
+            <p class="muted">For orders over 2000₽.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU / GALLERY -->
+  <section id="menu" class="alt">
+    <div class="container">
+      <h2 class="section-title">Our Meals</h2>
+      <div class="grid">
+        <!-- 8–12 appetizing items -->
+        <article class="card">
+          <div class="img-wrap">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1604908812117-9f4a4343d2df?auto=format&fit=crop&w=900&q=80" alt="Chicken with Buckwheat" />
+          </div>
+          <div class="meta">
+            <strong>Chicken with Buckwheat</strong>
+            <div class="kcal">450 kcal</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="img-wrap">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1512621776951-4b69f2f98f6a?auto=format&fit=crop&w=900&q=80" alt="Salmon with Quinoa and Greens" />
+          </div>
+          <div class="meta">
+            <strong>Salmon with Quinoa and Greens</strong>
+            <div class="kcal">520 kcal</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="img-wrap">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1604908554007-1e4c5c1c5205?auto=format&fit=crop&w=900&q=80" alt="Turkey Meatballs with Couscous" />
+          </div>
+          <div class="meta">
+            <strong>Turkey Meatballs with Couscous</strong>
+            <div class="kcal">480 kcal</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="img-wrap">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=80" alt="Tofu, Rice Noodles, Veggies" />
+          </div>
+          <div class="meta">
+            <strong>Tofu, Rice Noodles, Veggies</strong>
+            <div class="kcal">430 kcal</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="img-wrap">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1543351611-58f69d8d5f0b?auto=format&fit=crop&w=900&q=80" alt="Beef with Wild Rice and Broccoli" />
+          </div>
+          <div class="meta">
+            <strong>Beef with Wild Rice and Broccoli</strong>
+            <div class="kcal">560 kcal</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="img-wrap">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1523986371872-9d3ba2e2b1a9?auto=format&fit=crop&w=900&q=80" alt="Cottage Cheese Pancakes with Berries" />
+          </div>
+          <div class="meta">
+            <strong>Cottage Cheese Pancakes with Berries</strong>
+            <div class="kcal">390 kcal</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="img-wrap">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80" alt="Greek Salad with Feta" />
+          </div>
+          <div class="meta">
+            <strong>Greek Salad with Feta</strong>
+            <div class="kcal">320 kcal</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="img-wrap">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=80" alt="Oatmeal with Banana and Nuts" />
+          </div>
+          <div class="meta">
+            <strong>Oatmeal with Banana and Nuts</strong>
+            <div class="kcal">410 kcal</div>
+          </div>
+        </article>
+      </div>
+      <p class="muted" style="text-align:center; margin-top:12px">Rotating seasonal menu. Full allergens list at checkout.</p>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <h2 class="section-title">Plans & Pricing</h2>
+      <div class="pricing">
+        <article class="card price-card">
+          <div class="head">
+            <h3>Short</h3>
+          </div>
+          <div class="price">from 1190₽/day</div>
+          <div class="features">2–5 days • 3 meals + snack daily</div>
+          <button class="btn btn-outline select-plan" data-plan="Short">Choose Short Plan</button>
+          <p class="muted">Great for trying us out.</p>
+        </article>
+        <article class="card price-card best">
+          <div class="head">
+            <h3>Medium</h3>
+            <span class="badge">Best Value</span>
+          </div>
+          <div class="price">from 1090₽/day</div>
+          <div class="features">7–14 days • 3 meals + snack daily</div>
+          <button class="btn btn-primary select-plan" data-plan="Medium">Choose Medium Plan</button>
+          <p class="muted">Popular pick for steady results.</p>
+        </article>
+        <article class="card price-card">
+          <div class="head">
+            <h3>Long-term</h3>
+          </div>
+          <div class="price">from 990₽/day</div>
+          <div class="features">21–30+ days • 3 meals + snack daily</div>
+          <button class="btn btn-outline select-plan" data-plan="Long-term">Choose Long-term Plan</button>
+          <p class="muted">Maximum savings and consistency.</p>
+        </article>
+      </div>
+      <p class="muted" style="text-align:center; margin-top:10px">Pause or skip days anytime. Free delivery over 2000₽.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="alt">
+    <div class="container">
+      <h2 class="section-title">How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <strong>Select your plan</strong>
+          <p class="muted">Pick Short, Medium, or Long-term.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <strong>Customize preferences</strong>
+          <p class="muted">Calories and exclusions.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <strong>We cook fresh daily</strong>
+          <p class="muted">Always homemade, never preserved.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <strong>We deliver to your door</strong>
+          <p class="muted">Evening or early morning windows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="reviews">
+    <div class="container">
+      <h2 class="section-title">What Our Customers Say</h2>
+      <div class="slider" aria-roledescription="carousel">
+        <div class="slides" id="slides">
+          <div class="slide" aria-label="1 of 3">
+            <img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80" alt="Anna portrait" loading="lazy" />
+            <div>
+              <strong>“Saved me hours—food tastes amazing!”</strong>
+              <p class="muted">Anna, 29</p>
+            </div>
+          </div>
+          <div class="slide" aria-label="2 of 3">
+            <img class="avatar" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=400&q=80" alt="Ivan portrait" loading="lazy" />
+            <div>
+              <strong>“Lost 3 kg in 2 weeks without cooking.”</strong>
+              <p class="muted">Ivan, 34</p>
+            </div>
+          </div>
+          <div class="slide" aria-label="3 of 3">
+            <img class="avatar" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80" alt="Daria portrait" loading="lazy" />
+            <div>
+              <strong>“Portions are perfect, great variety.”</strong>
+              <p class="muted">Daria, 41</p>
+            </div>
+          </div>
+        </div>
+        <div class="slider-controls" id="sliderDots" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q">How do I pause my subscription?<span>+</span></button>
+          <div class="faq-a">You can pause in your account or via WhatsApp up to 18:00 the day before.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can I change meals I don’t like?<span>+</span></button>
+          <div class="faq-a">Yes, set exclusions and we’ll swap similar meals.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What areas do you deliver to?<span>+</span></button>
+          <div class="faq-a">We cover Moscow and nearby areas. Enter your address at checkout to confirm.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">When do you deliver?<span>+</span></button>
+          <div class="faq-a">Evening for next-day meals or early morning day-of (choose at checkout).</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How are macros calculated?<span>+</span></button>
+          <div class="faq-a">Each meal is designed by a nutritionist to balance proteins, fats, and carbs.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What’s your refund policy?<span>+</span></button>
+          <div class="faq-a">If there’s an issue, contact us within 24 hours. We’ll make it right.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Start Eating Healthy Today!</h2>
+      <div class="contact-wrap">
+        <form class="form" id="orderForm">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone / WhatsApp</label>
+            <input id="phone" name="phone" placeholder="+7 ..." required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="area">Delivery area</label>
+            <input id="area" name="area" placeholder="e.g., Moscow, Tverskaya" />
+          </div>
+          <div class="field">
+            <label for="plan">Plan choice</label>
+            <select id="plan" name="plan">
+              <option>Short</option>
+              <option selected>Medium</option>
+              <option>Long-term</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="notes">Preferences</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Calories, exclusions, dietary needs"></textarea>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" id="consent" required /> <span class="consent">I agree to the processing of personal data and the privacy policy.</span></label>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <button type="submit" class="btn btn-primary">Submit</button>
+            <button type="button" class="btn btn-outline" id="whatsAppBtn">Send via WhatsApp</button>
+          </div>
+          <div class="success" id="successMsg">Thank you! We’ll contact you shortly.</div>
+        </form>
+        <div>
+          <div class="card" style="padding:20px">
+            <h3>Contact us</h3>
+            <p><strong>Phone:</strong> <a href="tel:+79991234567">+7 999 123-45-67</a></p>
+            <p><strong>WhatsApp:</strong> <a href="https://wa.me/79991234567" target="_blank" rel="noopener">Chat now</a></p>
+            <p><strong>Email:</strong> <a href="mailto:hello@greenbite.example">hello@greenbite.example</a></p>
+            <hr style="border:none; border-top:1px solid var(--gray-200); margin:14px 0" />
+            <p class="muted"><strong>Trust:</strong> 4.9/5 rating • 10k+ meals delivered • Money-back guarantee</p>
+            <p class="muted"><strong>Risk-free:</strong> If you don’t love your first day, we’ll refund it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap">
+      <div>&copy; <span id="year"></span> GreenBite</div>
+      <div style="display:flex; gap:14px">
+        <a href="#hero">Home</a>
+        <a href="#pricing">Plans</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Helpers
+    const select = (q, root=document) => root.querySelector(q);
+    const selectAll = (q, root=document) => Array.from(root.querySelectorAll(q));
+
+    // Navbar scroll state
+    const nav = select('#nav');
+    const onScroll = () => {
+      if (window.scrollY > 60) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    };
+    window.addEventListener('scroll', onScroll); onScroll();
+
+    // Mobile nav
+    const hamburger = select('#hamburger');
+    const navLinks = select('#navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    selectAll('#navLinks a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // Scroll spy
+    const sections = ['#benefits','#menu','#pricing','#how','#reviews','#faq','#contact'].map(id => select(id));
+    const links = selectAll('.nav-links a');
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting){
+          links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, {rootMargin:'-50% 0px -45% 0px', threshold:0});
+    sections.forEach(s => spy.observe(s));
+
+    // Pricing badge pulse only once when visible
+    const bestCard = select('.price-card.best .badge');
+    if (bestCard){
+      const ob = new IntersectionObserver(es => {
+        if (es.some(e => e.isIntersecting)){
+          bestCard.style.animation = 'pulse 1.6s ease 3';
+          ob.disconnect();
+        }
+      }, {threshold: .4});
+      ob.observe(bestCard);
+    }
+
+    // Plan selection -> contact form
+    const planSelect = select('#plan');
+    selectAll('.select-plan').forEach(btn => {
+      btn.addEventListener('click', () => {
+        planSelect.value = btn.dataset.plan;
+        document.location.hash = '#contact';
+      });
+    });
+
+    // Testimonials slider
+    const slidesWrap = select('#slides');
+    const slideElems = selectAll('.slide', slidesWrap);
+    const dotsWrap = select('#sliderDots');
+    let current = 0;
+    const updateSlider = () => {
+      slidesWrap.style.transform = 'translateX(' + (-current * 100) + '%)';
+      selectAll('.dot', dotsWrap).forEach((d,i) => d.classList.toggle('active', i===current));
+    };
+    slideElems.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'dot'; dot.setAttribute('aria-label', 'Go to slide ' + (i+1));
+      dot.addEventListener('click', () => { current = i; updateSlider(); resetAuto(); });
+      dotsWrap.appendChild(dot);
+    });
+    updateSlider();
+    let autoTimer = null;
+    const startAuto = () => autoTimer = setInterval(() => { current = (current + 1) % slideElems.length; updateSlider(); }, 5000);
+    const resetAuto = () => { clearInterval(autoTimer); startAuto(); };
+    startAuto();
+
+    // FAQ accordion (single open)
+    const faqItems = selectAll('.faq-item');
+    faqItems.forEach(item => {
+      select('.faq-q', item).addEventListener('click', () => {
+        faqItems.forEach(it => it.classList.toggle('open', it === item ? !it.classList.contains('open') : false));
+      });
+    });
+
+    // Contact form (no backend): show success + build WhatsApp
+    const form = select('#orderForm');
+    const success = select('#successMsg');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      success.style.display = 'block';
+      form.scrollIntoView({behavior:'smooth', block:'start'});
+      // Tracking hook could be added here
+    });
+
+    // WhatsApp handoff with prefill
+    const WA_PHONE = '79991234567'; // change if needed
+    select('#whatsAppBtn').addEventListener('click', () => {
+      const data = {
+        name: select('#name').value.trim(),
+        phone: select('#phone').value.trim(),
+        email: select('#email').value.trim(),
+        area: select('#area').value.trim(),
+        plan: select('#plan').value,
+        notes: select('#notes').value.trim()
+      };
+      const msg = `Hello! I'd like to order:\n- Name: ${data.name}\n- Phone: ${data.phone}\n- Email: ${data.email}\n- Area: ${data.area}\n- Plan: ${data.plan}\n- Preferences: ${data.notes}`;
+      const url = 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(msg);
+      window.open(url, '_blank', 'noopener');
+    });
+
+    // Footer year
+    select('#year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
